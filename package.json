@@ -9,6 +9,9 @@
     "seed": "node server/seed.js",
     "install:all": "npm install && npm install --prefix server && npm install --prefix client"
   },
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "devDependencies": {
     "concurrently": "^8.2.2"
   }
