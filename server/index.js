@@ -18,12 +18,10 @@ app.use('/api/demo',      require('./routes/demo'));
 // Health check
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
-// In production, serve the React build and let React Router handle all other routes
-if (process.env.NODE_ENV === 'production') {
-  const dist = path.join(__dirname, '../client/dist');
-  app.use(express.static(dist));
-  app.get('*', (req, res) => res.sendFile(path.join(dist, 'index.html')));
-}
+// Serve the React build and let React Router handle all other routes
+const dist = path.join(__dirname, '../client/dist');
+app.use(express.static(dist));
+app.get('*', (req, res) => res.sendFile(path.join(dist, 'index.html')));
 
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
