@@ -30,7 +30,7 @@ export default function ConfirmationScreen({ progress, isDemo, onContinue }) {
       {!isComplete && onContinue && (
         <button
           onClick={onContinue}
-          className="bg-slate-900 text-white rounded px-6 py-2.5 font-semibold text-sm hover:bg-slate-700 transition-colors"
+          className="bg-blue-900 text-white rounded px-6 py-2.5 font-semibold text-sm hover:bg-blue-800 transition-colors"
         >
           Next Question
         </button>

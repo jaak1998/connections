@@ -64,7 +64,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex">
 
       {/* Left panel — branding */}
-      <div className="hidden lg:flex flex-col justify-between w-[44%] bg-slate-900 p-12 text-white">
+      <div className="hidden lg:flex flex-col justify-between w-[44%] bg-blue-900 p-12 text-white">
         <div className="flex items-center gap-3">
           <svg viewBox="0 0 28 28" fill="none" className="w-6 h-6 text-white shrink-0">
             <circle cx="9" cy="9" r="4" stroke="currentColor" strokeWidth="1.8"/>
@@ -76,29 +76,29 @@ export default function LoginPage() {
         </div>
 
         <div>
-          <p className="text-slate-400 text-xs font-semibold tracking-[0.15em] uppercase mb-4">
+          <p className="text-blue-300 text-xs font-semibold tracking-[0.15em] uppercase mb-4">
             People Intelligence
           </p>
           <h2 className="text-3xl font-semibold leading-snug mb-5 text-white">
             Understand your people.<br />Before they leave.
           </h2>
-          <p className="text-slate-400 text-sm leading-relaxed max-w-xs">
+          <p className="text-blue-200 text-sm leading-relaxed max-w-xs">
             A daily pulse check that surfaces wellbeing issues, engagement gaps, and team health — before they become costly problems.
           </p>
 
-          <div className="mt-10 space-y-3.5 border-t border-slate-800 pt-8">
+          <div className="mt-10 space-y-3.5 border-t border-blue-800 pt-8">
             {FEATURES.map(text => (
               <div key={text} className="flex items-start gap-3">
-                <svg className="w-4 h-4 text-slate-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"/>
                 </svg>
-                <span className="text-slate-400 text-sm leading-snug">{text}</span>
+                <span className="text-blue-200 text-sm leading-snug">{text}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <p className="text-slate-600 text-xs">© 2026 Connections · People Intelligence Platform</p>
+        <p className="text-blue-700 text-xs">© 2026 Connections · People Intelligence Platform</p>
       </div>
 
       {/* Right panel — login form */}
@@ -128,7 +128,7 @@ export default function LoginPage() {
                 type="text"
                 value={username}
                 onChange={e => setUsername(e.target.value)}
-                className="w-full border border-slate-300 rounded px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition placeholder:text-slate-300"
+                className="w-full border border-slate-300 rounded px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-transparent transition placeholder:text-slate-300"
                 placeholder="username"
                 autoFocus
                 required
@@ -142,7 +142,7 @@ export default function LoginPage() {
                 type="password"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                className="w-full border border-slate-300 rounded px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition placeholder:text-slate-300"
+                className="w-full border border-slate-300 rounded px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-transparent transition placeholder:text-slate-300"
                 placeholder="••••••••"
                 required
               />
@@ -160,7 +160,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-slate-900 text-white rounded px-4 py-2.5 font-semibold text-sm hover:bg-slate-700 disabled:opacity-50 transition-colors mt-1"
+              className="w-full bg-blue-900 text-white rounded px-4 py-2.5 font-semibold text-sm hover:bg-blue-800 disabled:opacity-50 transition-colors mt-1"
             >
               {loading ? 'Signing in…' : 'Sign In'}
             </button>

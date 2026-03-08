@@ -18,7 +18,7 @@ export default function AppShell({ children, banner }) {
       {banner}
 
       {/* Top nav */}
-      <header className="bg-slate-900 border-b border-slate-800">
+      <header className="bg-blue-900 border-b border-blue-800">
         <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
 
           {/* Brand */}
@@ -30,7 +30,7 @@ export default function AppShell({ children, banner }) {
               <circle cx="19" cy="19" r="4" stroke="currentColor" strokeWidth="1.8"/>
             </svg>
             <span className="text-white font-semibold text-base tracking-tight">Connections</span>
-            <span className="hidden sm:inline text-slate-500 text-xs font-medium ml-1 border-l border-slate-700 pl-3">
+            <span className="hidden sm:inline text-blue-300 text-xs font-medium ml-1 border-l border-blue-700 pl-3">
               People Intelligence
             </span>
           </div>
@@ -39,15 +39,15 @@ export default function AppShell({ children, banner }) {
           {user && (
             <div className="flex items-center gap-4">
               <div className="hidden sm:flex flex-col items-end">
-                <span className="text-slate-200 text-sm font-medium leading-none">{user.name}</span>
-                <span className="text-slate-500 text-xs mt-0.5">{ROLE_LABELS[user.role]}</span>
+                <span className="text-white text-sm font-medium leading-none">{user.name}</span>
+                <span className="text-blue-300 text-xs mt-0.5">{ROLE_LABELS[user.role]}</span>
               </div>
-              <div className="w-8 h-8 rounded-full bg-slate-700 border border-slate-600 flex items-center justify-center text-slate-200 text-xs font-semibold">
+              <div className="w-8 h-8 rounded-full bg-blue-700 border border-blue-600 flex items-center justify-center text-white text-xs font-semibold">
                 {initials(user.name)}
               </div>
               <button
                 onClick={logout}
-                className="text-xs text-slate-400 hover:text-slate-200 border border-slate-700 hover:border-slate-500 rounded px-3 py-1.5 transition-colors font-medium"
+                className="text-xs text-blue-200 hover:text-white border border-blue-700 hover:border-blue-400 rounded px-3 py-1.5 transition-colors font-medium"
               >
                 Sign Out
               </button>

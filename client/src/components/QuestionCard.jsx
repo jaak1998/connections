@@ -25,7 +25,7 @@ export default function QuestionCard({ question, progress, onSubmit, submitting 
           </div>
           <div className="h-1 bg-slate-100 rounded-full overflow-hidden">
             <div
-              className="h-full bg-slate-900 rounded-full transition-all"
+              className="h-full bg-blue-700 rounded-full transition-all"
               style={{ width: `${(progress.current / progress.total) * 100}%` }}
             />
           </div>
@@ -66,8 +66,8 @@ export default function QuestionCard({ question, progress, onSubmit, submitting 
       <button
         onClick={() => selected && onSubmit(selected)}
         disabled={selected === null || submitting}
-        className="w-full bg-slate-900 text-white rounded px-4 py-3 font-semibold text-sm
-          hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+        className="w-full bg-blue-900 text-white rounded px-4 py-3 font-semibold text-sm
+          hover:bg-blue-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
       >
         {submitting ? 'Submitting…' : 'Submit Response'}
       </button>

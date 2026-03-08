@@ -94,8 +94,8 @@ export default function DemoControlsPanel({ onClose, onReset }) {
           <button
             onClick={handleAdvanceDay}
             disabled={loading === 'advance'}
-            className="w-full bg-slate-900 text-white rounded px-4 py-2.5 font-semibold text-sm
-              hover:bg-slate-700 disabled:opacity-60 transition-colors text-left flex items-center justify-between"
+            className="w-full bg-blue-900 text-white rounded px-4 py-2.5 font-semibold text-sm
+              hover:bg-blue-800 disabled:opacity-60 transition-colors text-left flex items-center justify-between"
           >
             <span>{loading === 'advance' ? 'Advancing…' : 'Advance Date by 1 Day'}</span>
             <svg className="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">

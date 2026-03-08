@@ -36,7 +36,7 @@ export default function CategoryScoreCard({ category, onClick, isSelected }) {
       className={`bg-white rounded-lg border p-5 flex flex-col gap-4 transition-all
         ${onClick ? 'cursor-pointer hover:shadow-md' : ''}
         ${isSelected
-          ? 'border-slate-900 ring-2 ring-slate-900 ring-offset-1'
+          ? 'border-blue-700 ring-2 ring-blue-700 ring-offset-1'
           : 'border-slate-200 shadow-sm'
         }`}
     >
