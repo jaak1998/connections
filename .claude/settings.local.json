@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tail:*)",
+      "Bash(node:*)",
+      "Bash(grep:*)",
+      "Bash(npm view better-sqlite3 version 2>&1 && npm view better-sqlite3 dist-tags 2>&1)",
+      "Bash(cd:*)",
+      "Bash(pkill:*)",
+      "Bash(cd /c/Users/issaa/Documents/Projects/connections && npm run install:all 2>&1)",
+      "Bash(cd /c/Users/issaa/Documents/Projects/connections && npm run seed 2>&1)",
+      "Bash(netstat -ano 2>/dev/null | grep -E \"3001|5173\" | head -10 || echo \"no ports\")",
+      "Bash(cd /c/Users/issaa/Documents/Projects/connections && npm run dev 2>&1)",
+      "Bash(sleep 5:*)",
+      "Bash(taskkill:*)",
+      "Bash(npm run:*)",
+      "mcp__ide__getDiagnostics",
+      "Bash(test:*)"
+    ]
+  }
+}
