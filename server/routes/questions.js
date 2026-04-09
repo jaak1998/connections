@@ -56,20 +56,28 @@ router.get('/today', authenticate, requireRole('employee'), (req, res) => {
     });
   }
 
-  // Demo employee: up to 5 questions (sequential rotation from today's index)
-  const MAX_DEMO = 5;
+  // Demo employee: 1 question per category, cycling through 5 categories to
+  // simulate answering one question each day over a working week.
+  const DEMO_CATEGORY_ORDER = [
+    'Team Collaboration',
+    'Manager Support',
+    'Company Values & Culture',
+    'Training & Development',
+    'Role Clarity',
+  ];
+  const MAX_DEMO = DEMO_CATEGORY_ORDER.length;
+
   const answered = db.prepare(
     'SELECT question_id FROM responses WHERE user_id = ? AND answered_at = ?'
   ).all(userId, today).map(r => r.question_id);
 
   const answeredSet = new Set(answered);
 
-  // Build list of up to 5 questions starting from this user's rotation index
-  const demoQuestions = [];
-  for (let i = 0; i < MAX_DEMO; i++) {
-    const q = allQuestions[(doy + userId + i) % totalQ];
-    demoQuestions.push(q);
-  }
+  // For each category, pick one question via day-of-year rotation
+  const demoQuestions = DEMO_CATEGORY_ORDER.map(catName => {
+    const catQuestions = allQuestions.filter(q => q.categoryName === catName);
+    return catQuestions[(doy + userId) % catQuestions.length];
+  });
 
   // Find first unanswered
   const nextQuestion = demoQuestions.find(q => !answeredSet.has(q.id));
@@ -87,7 +95,7 @@ router.get('/today', authenticate, requireRole('employee'), (req, res) => {
   return res.json({
     status: 'pending',
     today,
-    question: { id: nextQuestion.id, text: nextQuestion.text },
+    question: { id: nextQuestion.id, text: nextQuestion.text, categoryName: nextQuestion.categoryName },
     progress: { current: currentIndex + 1, total: MAX_DEMO },
   });
 });

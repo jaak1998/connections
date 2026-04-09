@@ -133,6 +133,37 @@ function buildDashboardData(userIds, today) {
     };
   }
 
+  // Response rate trend: compare last 7 days vs prior 7 days
+  const totalEmployees = userIds.length;
+  const dailyCounts = totalEmployees > 0
+    ? db.prepare(
+        `SELECT answered_at, COUNT(DISTINCT user_id) AS c
+         FROM responses
+         WHERE user_id IN (${placeholders})
+           AND answered_at >= date(?, '-14 days')
+           AND answered_at < ?
+         GROUP BY answered_at`
+      ).all(...userIds, today, today)
+    : [];
+
+  const rateByDate = {};
+  for (const row of dailyCounts) rateByDate[row.answered_at] = row.c / totalEmployees;
+
+  let recentSum = 0, priorSum = 0;
+  for (let i = 1; i <= 7; i++) {
+    const d = new Date(today); d.setDate(d.getDate() - i);
+    recentSum += rateByDate[d.toISOString().slice(0, 10)] ?? 0;
+  }
+  for (let i = 8; i <= 14; i++) {
+    const d = new Date(today); d.setDate(d.getDate() - i);
+    priorSum += rateByDate[d.toISOString().slice(0, 10)] ?? 0;
+  }
+  const responseRateTrend = {
+    recentPct: Math.round((recentSum / 7) * 100),
+    priorPct:  Math.round((priorSum  / 7) * 100),
+    delta:     Math.round(((recentSum - priorSum) / 7) * 100),
+  };
+
   // Per-question scores (for question-level drill-down within a category)
   const questionScores = db.prepare(
     `SELECT
@@ -161,15 +192,35 @@ function buildDashboardData(userIds, today) {
     distribution: [row.score1, row.score2, row.score3, row.score4, row.score5],
   }));
 
+  // Per-question weekly trends (last 84 days) — used to show ↑/↓ on question cards
+  const qTrendRows = db.prepare(
+    `SELECT r.question_id AS questionId,
+            strftime('%Y-W%W', r.answered_at) AS week,
+            AVG(r.score) AS avgScore
+     FROM responses r
+     WHERE r.user_id IN (${placeholders})
+       AND r.answered_at >= date(?, '-84 days')
+     GROUP BY r.question_id, week
+     ORDER BY r.question_id, week`
+  ).all(...userIds, today);
+
+  const questionTrends = {};
+  for (const row of qTrendRows) {
+    if (!questionTrends[row.questionId]) questionTrends[row.questionId] = [];
+    questionTrends[row.questionId].push({ week: row.week, avgScore: Math.round(row.avgScore * 100) / 100 });
+  }
+
   return {
     today,
     totalEmployees: userIds.length,
     todayResponseRate: { responded: todayResponded.c, total: userIds.length },
+    responseRateTrend,
     categoryScores,
     weeklyTrend,
     monthlyTrend,
     categoryTrends,
     questionScores,
+    questionTrends,
   };
 }
 
@@ -209,6 +260,41 @@ router.get('/senior', authenticate, requireRole('senior_manager'), (req, res) =>
 router.get('/teams', authenticate, requireRole('senior_manager'), (req, res) => {
   const teams = db.prepare('SELECT id, name FROM teams ORDER BY id').all();
   res.json({ teams });
+});
+
+// GET /api/dashboard/teams-summary — per-team aggregate scores for hierarchy view
+router.get('/teams-summary', authenticate, requireRole('senior_manager'), (req, res) => {
+  const today = getEffectiveDate();
+  const teams = db.prepare('SELECT id, name FROM teams ORDER BY id').all();
+
+  const result = teams.map(team => {
+    const employees = db.prepare("SELECT id FROM users WHERE team_id = ? AND role = 'employee'").all(team.id);
+    const userIds = employees.map(e => e.id);
+
+    if (userIds.length === 0) {
+      return { id: team.id, name: team.name, avgScore: null, totalEmployees: 0, responseRate: { responded: 0, total: 0 } };
+    }
+
+    const placeholders = userIds.map(() => '?').join(',');
+
+    const scoreRow = db.prepare(
+      `SELECT AVG(r.score) AS avgScore FROM responses r WHERE r.user_id IN (${placeholders})`
+    ).get(...userIds);
+
+    const todayRow = db.prepare(
+      `SELECT COUNT(DISTINCT user_id) AS c FROM responses WHERE user_id IN (${placeholders}) AND answered_at = ?`
+    ).get(...userIds, today);
+
+    return {
+      id: team.id,
+      name: team.name,
+      avgScore: scoreRow.avgScore != null ? Math.round(scoreRow.avgScore * 100) / 100 : null,
+      totalEmployees: userIds.length,
+      responseRate: { responded: todayRow.c, total: userIds.length },
+    };
+  });
+
+  res.json({ teams: result, today });
 });
 
 module.exports = router;

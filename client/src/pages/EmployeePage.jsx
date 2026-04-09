@@ -13,29 +13,36 @@ function EmployeeHero({ user }) {
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
 
   return (
-    <div className="bg-slate-900 rounded-lg p-6 text-white">
-      <p className="text-slate-500 text-xs font-semibold tracking-[0.15em] uppercase mb-2">
-        Daily Pulse Check
-      </p>
-      <h2 className="text-xl font-semibold text-white">
+    <div className="bg-gradient-to-br from-slate-900 to-[#0e2444] rounded-2xl p-7 text-white shadow-md">
+      <div className="flex items-center gap-2 mb-4">
+        <div className="w-0.5 h-3.5 bg-blue-400 rounded-full" />
+        <p className="text-blue-300/90 text-[10px] font-semibold tracking-[0.18em] uppercase">
+          Daily Pulse Check
+        </p>
+      </div>
+      <h2 className="text-2xl font-bold text-white tracking-tight">
         {greeting}, {user?.name?.split(' ')[0]}.
       </h2>
-      <p className="text-slate-400 text-sm mt-2 max-w-md leading-relaxed">
+      <p className="text-slate-400 text-sm mt-2.5 max-w-md leading-relaxed">
         Your honest feedback helps your organisation understand what's working and where to improve.
         It takes under 30 seconds.
       </p>
-      <div className="flex flex-wrap gap-6 mt-5 pt-5 border-t border-slate-800">
+      <div className="flex flex-wrap gap-5 mt-5 pt-5 border-t border-white/[0.08]">
         <div className="flex items-center gap-2">
-          <svg className="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-          </svg>
-          <span className="text-slate-400 text-xs">Your answers are anonymous</span>
+          <div className="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center">
+            <svg className="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <span className="text-slate-400 text-xs font-medium">Your answers are anonymous</span>
         </div>
         <div className="flex items-center gap-2">
-          <svg className="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-          <span className="text-slate-400 text-xs">One question per day</span>
+          <div className="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center">
+            <svg className="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <span className="text-slate-400 text-xs font-medium">One question per day</span>
         </div>
       </div>
     </div>

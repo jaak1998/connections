@@ -7,10 +7,14 @@ import ResponseRateDisplay from '../components/ResponseRateDisplay';
 import CategoryScoreCard from '../components/CategoryScoreCard';
 import TrendChart from '../components/TrendChart';
 import CategoryDrillDown from '../components/CategoryDrillDown';
+import InsightPanel, { computeTrendDir } from '../components/InsightPanel';
+import ActionLogPanel from '../components/ActionLogPanel';
+import { useActionLog } from '../hooks/useActionLog';
 import DemoControlsPanel from '../components/DemoControlsPanel';
 
 export default function ManagerPage() {
   const { isOpen: demoOpen, setIsOpen: setDemoOpen } = useDemoControls();
+  const actionLog = useActionLog();
   const [data, setData]               = useState(null);
   const [loading, setLoading]         = useState(true);
   const [error, setError]             = useState('');
@@ -48,6 +52,11 @@ export default function ManagerPage() {
 
         {data && (
           <>
+            <InsightPanel
+              categoryScores={data.categoryScores}
+              categoryTrends={data.categoryTrends}
+            />
+
             <PageHero
               subtitle="Team Manager Dashboard"
               title="Your Team's Engagement"
@@ -65,14 +74,15 @@ export default function ManagerPage() {
               responded={data.todayResponseRate.responded}
               total={data.todayResponseRate.total}
               date={data.today}
+              trend={data.responseRateTrend}
             />
 
             <div>
               <div className="flex items-baseline justify-between mb-4">
                 <div>
-                  <h3 className="font-semibold text-slate-900 text-sm">Scores by Category</h3>
-                  <p className="text-xs text-slate-400 mt-0.5">
-                    Click any category to filter the engagement trend · bars show score distribution 1–5
+                  <h3 className="font-bold text-slate-900 text-sm tracking-tight">Scores by Category</h3>
+                  <p className="text-[11px] text-slate-400 mt-0.5 font-medium">
+                    Click a category to filter the trend chart · bars show score distribution 1–5
                   </p>
                 </div>
               </div>
@@ -82,6 +92,7 @@ export default function ManagerPage() {
                     key={cat.categoryId}
                     category={cat}
                     isSelected={selectedCategoryId === cat.categoryId}
+                    trend={computeTrendDir(data.categoryTrends?.[cat.categoryId]?.weeklyTrend)}
                     onClick={() => setSelectedCategoryId(
                       selectedCategoryId === cat.categoryId ? null : cat.categoryId
                     )}
@@ -99,11 +110,19 @@ export default function ManagerPage() {
               onClearFilter={() => setSelectedCategoryId(null)}
             />
 
+            <ActionLogPanel
+              items={actionLog.items}
+              onStatusChange={actionLog.setStatus}
+              onClearDone={actionLog.clearDone}
+            />
+
             <CategoryDrillDown
               questionScores={data.questionScores}
+              questionTrends={data.questionTrends}
               selectedCategoryId={selectedCategoryId}
               selectedCategoryName={data.categoryScores.find(c => c.categoryId === selectedCategoryId)?.categoryName}
               onClose={() => setSelectedCategoryId(null)}
+              actionLog={actionLog}
             />
           </>
         )}
